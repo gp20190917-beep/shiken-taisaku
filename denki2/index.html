@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二種電気工事士 過去問道場｜令和4〜8年度 700問</title>
+<meta name="description" content="第二種電気工事士 学科試験の過去問を、年度・回を選んで50問ずつ解ける無料の練習サイト。令和4年度から令和8年度まで14回分・700問。即時判定、得点表示、間違えた問題の復習、ランダム出題つき。">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--sub:#5b6b7a;--accent:#0b6e99;--accent2:#e8f3f8;--ok:#137a3f;--okbg:#e6f5ec;--ng:#b3261e;--ngbg:#fdecea;--line:#d8e0e7}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#0d3b52;color:#fff;padding:20px 16px 16px}
+header h1{margin:0;font-size:22px;line-height:1.35}
+header p{margin:6px 0 0;font-size:13px;color:#cfe3ee}
+main{max-width:760px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+.small{font-size:13px;color:var(--sub)}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700}
+.btn.sub{background:var(--accent2);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.session{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.session:hover{border-color:var(--accent)}
+.session .lab{font-weight:700;font-size:15px}
+.session .meta{font-size:12px;color:var(--sub)}
+.session .prog{margin-left:auto;font-size:12px;color:var(--accent);white-space:nowrap;text-align:right}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left}
+.mode b{display:block;font-size:15px;margin-bottom:2px}
+.mode span{font-size:12px;color:var(--sub)}
+#quiz{display:none}
+.qhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qhead .ttl{font-weight:700}
+.qhead .cnt{margin-left:auto;font-size:13px;color:var(--sub)}
+.bar{height:8px;background:#e3eaef;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.qimg{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:10px}
+.qimg img{position:absolute;left:0;top:0;width:100%}
+.qimg .tap{position:absolute;right:8px;bottom:8px;background:rgba(13,59,82,.85);color:#fff;font-size:11px;padding:3px 8px;border-radius:99px}
+.diagram{margin-bottom:12px}
+.diagram summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0}
+.diagram img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{font-size:20px;font-weight:700;padding:16px 0;border-radius:12px;border:2px solid var(--line);background:#fff}
+.choice:hover{border-color:var(--accent)}
+.choice.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.choice.ng{background:var(--ngbg);border-color:var(--ng);color:var(--ng)}
+.choice:disabled{cursor:default;opacity:.85}
+.result{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:700;display:none}
+.result.ok{display:block;background:var(--okbg);color:var(--ok)}
+.result.ng{display:block;background:var(--ngbg);color:var(--ng)}
+.navrow{display:flex;gap:10px;margin-top:14px}
+.navrow .btn{flex:1}
+.score{font-size:34px;font-weight:800;line-height:1.2}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;overflow:auto;padding:12px}
+#lightbox img{width:100%;max-width:900px;display:block;margin:0 auto;background:#fff}
+#lightbox .close{position:sticky;top:0;float:right;background:#fff;border:none;border-radius:99px;padding:8px 16px;font-weight:700}
+footer{max-width:760px;margin:0 auto;padding:0 12px 40px;font-size:12px;color:var(--sub)}
+a{color:var(--accent)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>第二種電気工事士 過去問道場</h1>
+  <p>学科試験の過去問 令和4年度〜令和8年度・14回分・700問を、その場で解いてすぐ答え合わせできます。</p>
+</header>
+<main>
+  <section id="home">
+    <div class="card">
+      <h2>解き方を選ぶ</h2>
+      <div class="modes">
+        <button class="mode" id="mode-random"><b>ランダム出題</b><span>全700問から50問をまぜて出します</span></button>
+        <button class="mode" id="mode-review"><b>間違えた問題だけ</b><span id="review-count">まだ記録がありません</span></button>
+      </div>
+      <p class="small">合格ラインは50問中30問（60点）です。進み具合はこの端末の中だけに保存されます。</p>
+    </div>
+    <div class="card">
+      <h2>年度・回を選んで50問</h2>
+      <div id="session-list"></div>
+    </div>
+    <div class="card">
+      <h2>このサイトについて</h2>
+      <p class="small">問題と解答は、一般財団法人 電気技術者試験センターが公表している筆記方式の学科試験問題を使っています。CBT方式の問題は公表されていないため入っていません。問題の図や写真が崩れないよう、公式PDFの該当部分を画像で表示しています。画像をタップすると大きく見られます。</p>
+      <p class="small">出典は各回の画面に書いています。公式の「<a href="https://www.shiken.or.jp/construction/second/qa/" target="_blank" rel="noopener">第二種電気工事士試験の問題と解答</a>」もあわせてご覧ください。</p>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="card">
+      <div class="qhead">
+        <span class="ttl" id="q-title"></span>
+        <span class="cnt" id="q-count"></span>
+      </div>
+      <div class="bar"><i id="q-bar"></i></div>
+      <p class="small" id="q-src" style="margin:0 0 8px"></p>
+      <details class="diagram hidden" id="diagram-box">
+        <summary>配線図を見る（タップで開く）</summary>
+        <img id="diagram-img" alt="配線図">
+        <p class="small">図面は公式PDFの15頁です。画像をタップすると大きく見られます。</p>
+      </details>
+      <div class="qimg" id="qimg-box"><img id="qimg" alt="問題"><span class="tap">タップで拡大</span></div>
+      <div class="choices" id="choices"></div>
+      <div class="result" id="q-result"></div>
+      <div class="navrow">
+        <button class="btn sub" id="btn-quit">やめる</button>
+        <button class="btn" id="btn-next" disabled>次の問題へ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="finish" class="hidden">
+    <div class="card">
+      <h2 id="fin-title">結果</h2>
+      <div class="score" id="fin-score"></div>
+      <p id="fin-msg"></p>
+      <p class="small" id="fin-detail"></p>
+      <div class="navrow">
+        <button class="btn sub" id="btn-home">トップへ戻る</button>
+        <button class="btn" id="btn-retry-wrong">間違えた問題だけ復習</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>問題・解答の著作権は一般財団法人 電気技術者試験センターに帰属します。公表されている過去問題は、教育目的など試験制度の意義に反しない範囲で、出典を明記すれば許諾・使用料なしで使用できると案内されています。</p>
+</footer>
+<div id="lightbox"><button class="close" id="lb-close">閉じる</button><img id="lb-img" alt="拡大表示"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var KANA=["イ","ロ","ハ","ニ"];
+var LS_KEY="denki2-progress-v1";
+function loadStore(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return{}}}
+function saveStore(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s))}catch(e){}}
+var store=loadStore(); store.sessions=store.sessions||{}; store.wrong=store.wrong||{};
+var loadedPages={};
+function loadSessionPages(id,cb){
+  if(window.PAGES&&window.PAGES[id])return cb();
+  if(loadedPages[id])return loadedPages[id].push(cb);
+  loadedPages[id]=[cb];
+  var sc=document.createElement("script");sc.src="pages/"+id+".js";
+  sc.onload=function(){loadedPages[id].forEach(function(f){f()});delete loadedPages[id]};
+  sc.onerror=function(){alert("問題の読み込みに失敗しました。通信環境を確認してください。")};
+  document.head.appendChild(sc);
+}
+function sessionById(id){return window.SESSIONS.filter(function(s){return s.id===id})[0]}
+function wrongList(){
+  var out=[];
+  Object.keys(store.wrong).forEach(function(k){
+    var parts=k.split(":");var s=sessionById(parts[0]);if(!s)return;
+    var q=s.questions[Number(parts[1])-1];if(q)out.push({session:s,q:q});
+  });
+  return out;
+}
+function renderHome(){
+  var list=document.getElementById("session-list");list.innerHTML="";
+  window.SESSIONS.slice().reverse().forEach(function(s){
+    var p=store.sessions[s.id];
+    var prog=p?("前回 "+p.score+"点 / 50問中"+p.correct+"問"):"まだ解いていません";
+    var b=document.createElement("button");b.className="session";
+    b.innerHTML='<span><span class="lab"></span><br><span class="meta"></span></span><span class="prog"></span>';
+    b.querySelector(".lab").textContent=s.label;
+    b.querySelector(".meta").textContent=s.date+"実施・50問";
+    b.querySelector(".prog").textContent=prog;
+    b.onclick=function(){startQuiz(s.label,s.questions.map(function(q){return{session:s,q:q}}),s.id)};
+    list.appendChild(b);
+  });
+  var w=wrongList().length;
+  document.getElementById("review-count").textContent=w?("いま "+w+" 問たまっています"):"まだ記録がありません";
+  document.getElementById("mode-review").disabled=!w;
+}
+var quiz=null;
+function show(id){
+  ["home","quiz","finish"].forEach(function(x){document.getElementById(x).style.display=(x===id)?"block":"none"});
+  window.scrollTo(0,0);
+}
+function startQuiz(title,items,sessionId){
+  if(!items.length)return;
+  quiz={title:title,items:items,idx:0,correct:0,answered:0,wrongItems:[],sessionId:sessionId||null,locked:false};
+  show("quiz");renderQuestion();
+}
+function renderQuestion(){
+  var item=quiz.items[quiz.idx],s=item.session,q=item.q;
+  quiz.locked=false;
+  document.getElementById("q-title").textContent=quiz.title;
+  document.getElementById("q-count").textContent=(quiz.idx+1)+" / "+quiz.items.length+"問（問"+q.n+"）";
+  document.getElementById("q-bar").style.width=(quiz.idx/quiz.items.length*100)+"%";
+  document.getElementById("q-src").textContent=s.src+" 問"+q.n;
+  document.getElementById("q-result").className="result";
+  document.getElementById("btn-next").disabled=true;
+  document.getElementById("btn-next").textContent=(quiz.idx===quiz.items.length-1)?"結果を見る":"次の問題へ";
+  var choices=document.getElementById("choices");choices.innerHTML="";
+  KANA.forEach(function(k,i){
+    var b=document.createElement("button");b.className="choice";b.textContent=k;
+    b.onclick=function(){answer(i,b)};
+    choices.appendChild(b);
+  });
+  loadSessionPages(s.id,function(){
+    if(!quiz||quiz.items[quiz.idx]!==item)return;
+    var pages=window.PAGES[s.id];
+    var img=document.getElementById("qimg"),box=document.getElementById("qimg-box");
+    var x0=0.115,x1=0.895,hFrac=q.y1-q.y0;
+    box.style.aspectRatio=((x1-x0)/hFrac*0.733).toFixed(3);
+    img.src=pages[String(q.p)];
+    img.style.width=(100/(x1-x0))+"%";
+    img.style.left=(-x0/(x1-x0)*100)+"%";
+    img.style.top=(-q.y0/hFrac*100)+"%";
+    img.style.height=(100/hFrac)+"%";
+    box.onclick=function(){openLightbox(pages[String(q.p)])};
+    var dbox=document.getElementById("diagram-box");
+    if(q.n>=31){
+      dbox.classList.remove("hidden");
+      var dimg=document.getElementById("diagram-img");
+      dimg.src=pages["15"];
+      dimg.onclick=function(){openLightbox(pages["15"])};
+    }else{dbox.classList.add("hidden");dbox.open=false}
+  });
+}
+function answer(i,btn){
+  if(quiz.locked)return;quiz.locked=true;
+  var item=quiz.items[quiz.idx],s=item.session,q=item.q;
+  var ok=(i===q.a);
+  quiz.answered++;if(ok)quiz.correct++;else quiz.wrongItems.push(item);
+  var key=s.id+":"+q.n;
+  if(ok){delete store.wrong[key]}else{store.wrong[key]=1}
+  saveStore(store);
+  var btns=document.querySelectorAll(".choice");
+  btns.forEach(function(b,j){b.disabled=true;if(j===q.a)b.classList.add("ok")});
+  if(!ok)btn.classList.add("ng");
+  var r=document.getElementById("q-result");
+  r.className="result "+(ok?"ok":"ng");
+  r.textContent=ok?("正解です（"+KANA[q.a]+"）"):("不正解です。正解は "+KANA[q.a]+" です");
+  document.getElementById("btn-next").disabled=false;
+  document.getElementById("q-bar").style.width=((quiz.idx+1)/quiz.items.length*100)+"%";
+}
+function finishQuiz(){
+  var total=quiz.items.length,correct=quiz.correct,score=correct*2;
+  document.getElementById("fin-title").textContent=quiz.title+" の結果";
+  document.getElementById("fin-score").textContent=score+"点";
+  var msg;
+  if(total===50){
+    msg=score>=60?("合格ライン60点を超えました（+"+(score-60)+"点）。この調子です。")
+                  :("合格ライン60点まであと"+(60-score)+"点です。間違えた問題を復習しましょう。");
+  }else{
+    msg=total+"問中"+correct+"問正解でした。";
+  }
+  document.getElementById("fin-msg").textContent=msg;
+  document.getElementById("fin-detail").textContent="正解 "+correct+"問 / "+total+"問（1問2点）";
+  if(quiz.sessionId&&total===50){
+    store.sessions[quiz.sessionId]={score:score,correct:correct,at:Date.now()};
+    saveStore(store);
+  }
+  document.getElementById("btn-retry-wrong").disabled=!quiz.wrongItems.length;
+  show("finish");renderHome();
+}
+function openLightbox(src){
+  document.getElementById("lb-img").src=src;
+  document.getElementById("lightbox").style.display="block";
+}
+document.getElementById("lb-close").onclick=function(){document.getElementById("lightbox").style.display="none"};
+document.getElementById("lightbox").onclick=function(e){if(e.target===this)this.style.display="none"};
+document.getElementById("btn-next").onclick=function(){
+  if(quiz.idx>=quiz.items.length-1)finishQuiz();
+  else{quiz.idx++;renderQuestion()}
+};
+document.getElementById("btn-quit").onclick=function(){quiz=null;show("home");renderHome()};
+document.getElementById("btn-home").onclick=function(){show("home");renderHome()};
+document.getElementById("btn-retry-wrong").onclick=function(){
+  var items=quiz.wrongItems.slice();startQuiz("間違えた問題の復習",items,null);
+};
+document.getElementById("mode-random").onclick=function(){
+  var all=[];
+  window.SESSIONS.forEach(function(s){s.questions.forEach(function(q){all.push({session:s,q:q})})});
+  for(var i=all.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=all[i];all[i]=all[j];all[j]=t}
+  startQuiz("ランダム出題（全700問から50問）",all.slice(0,50),null);
+};
+document.getElementById("mode-review").onclick=function(){
+  startQuiz("間違えた問題だけ",wrongList(),null);
+};
+renderHome();show("home");
+})();
+</script>
+</body>
+</html>
